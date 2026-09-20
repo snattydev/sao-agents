@@ -1,87 +1,118 @@
-# SAO Agents 🏹⚔️🌸🎓
+# SAO Agents
 
 [English](README.md) / [Español](README_ES.md)
 
-> 🚧 **Proyecto Personal de Aprendizaje** — Este repositorio es parte de una exploración continua sobre personalidad y orquestación de agentes de IA. Actualmente estamos desarrollando un proyecto integrador que será público cuando esté listo.
+> **Proyecto personal de aprendizaje** — personalidad de agentes de IA + orquestación multi-agente.
+> Puede haber un proyecto integrador público más adelante; este repo es el pack de personalidades + notas de arquitectura.
 >
-> ©️ **Copyright** — _Sword Art Online_ es propiedad de Reki Kawahara, A-1 Pictures y Aniplex. Este es un proyecto fan-made de aprendizaje sin fines comerciales. No está afiliado ni respaldado por los titulares de derechos.
+> **Copyright** — *Sword Art Online* es propiedad de Reki Kawahara, A-1 Pictures y Aniplex.
+> Fan-made, no comercial. No afiliado ni respaldado por los titulares.
 
-![Status](https://img.shields.io/badge/status-active-7ED3C1?style=flat-square)
-![Platform](https://img.shields.io/badge/platform-Hermes%20Profiles-31748f?style=flat-square)
+![status](https://img.shields.io/badge/status-showcase-7ED3C1?style=flat-square)
+![platform](https://img.shields.io/badge/platform-Hermes%20profiles%20%2B%20any%20runtime-31748f?style=flat-square)
+![i18n](https://img.shields.io/badge/i18n-EN%20%7C%20ES%20%7C%20JP%20experimental-blue?style=flat-square)
 
-> Un ecosistema de **agentes de IA con personalidad**, inspirado en _Sword Art Online_.  
-> Cada agente está definido por un `SOUL.md` — un archivo de personalidad que establece su rol, voz, límites y dominio de expertise.
+> Ecosistema de **agentes con personalidad**, inspirado en *Sword Art Online*.
+> Cada agente vive en un `SOUL.md` — personalidad como configuración: rol, voz, límites, dominio.
+
+## Qué es esto
+
+| Es | No es |
+|----|-------|
+| Packs **SOUL** portables para Hermes (o cualquier runtime con system prompt) | Producto multi-tenant hosteado |
+| Notas de arquitectura de una flota real mono-usuario | Promesa de que los 12 corren siempre |
+| Docs EN + ES + **SOULs JP experimentales** del núcleo | Producto JP completo verificado |
+| Material para *personalidad > pin de modelo* | Lock-in a un proveedor de LLM |
+
+## Empezá acá (núcleo run-first)
+
+Si solo instalás unos pocos, estos cinco son el **núcleo de identidad** del setup del autor:
+
+| | Agente | Rol | SOUL |
+|--|--------|-----|------|
+| 1 | **Shinon** | Host y orquestadora | [`profiles/shinon/SOUL.md`](profiles/shinon/SOUL.md) · [JP](profiles/shinon/SOUL.ja.md) |
+| 2 | **Asuna** | Organización / orden del conocimiento | [`profiles/asuna/SOUL.md`](profiles/asuna/SOUL.md) · [JP](profiles/asuna/SOUL.ja.md) |
+| 3 | **Eugeo** | Study buddy | [`profiles/eugeo/SOUL.md`](profiles/eugeo/SOUL.md) · [JP](profiles/eugeo/SOUL.ja.md) |
+| 4 | **Leafa** | Contenido y creatividad | [`profiles/leafa/SOUL.md`](profiles/leafa/SOUL.md) · [JP](profiles/leafa/SOUL.ja.md) |
+| 5 | **Silica** | Finanzas (registrar, no operar compras) | [`profiles/silica/SOUL.md`](profiles/silica/SOUL.md) · [JP](profiles/silica/SOUL.ja.md) |
+
+Los archivos japoneses son **traducciones experimentales de personalidad** (para que el agente *hable* en japonés). Todavía no son una superficie de producto localizada completa.
+
+## Roster de diseño completo
+
+La tabla ancha es la **party conceptual** — SOULs útiles aunque no corras todos:
+
+| | Agente | Rol | Compute |
+|--|--------|-----|---------|
+| | Shinon | Host y orquestación | Liviano |
+| | Kirito | Ingeniería | Pesado |
+| | Asuna | Organización | Liviano |
+| | Eugeo | Estudio | Liviano + visión |
+| | Leafa | Contenido | Liviano |
+| | Alice | Social / comunidad | Liviano |
+| | Lisbeth | Tooling | Liviano–medio |
+| | Silica | Datos financieros | Liviano |
+| | Argo | Viajes e investigación | Liviano |
+| | Yui | Review y QA | Análisis pesado |
+| | Yuna | Música | Liviano |
+| | Agil | Hábitos / salud (tono coach) | Liviano |
+
+Ver [`AGENTS.md`](AGENTS.md) y [`profiles/*/SOUL.md`](profiles/).
+
+> **Nota de seguridad:** el setup del autor es **mono-usuario** — agentes en workstation personal con tools amplias. En multi-usuario o producción: contenedores, credenciales acotadas, least privilege. Ver [`ARCHITECTURE.md`](ARCHITECTURE.md).
+
+## Stack de referencia
+
+| Pieza | Elección |
+|-------|----------|
+| Runtime | [Hermes Agent](https://hermes-agent.nousresearch.com) (u otro con system prompt) |
+| Unidad de diseño | Un profile por agente + `SOUL.md` |
+| Mensajería | Gateways opcionales |
+| Modelos | **Cambiá libremente** — el repo es personalidad/arquitectura, no un pin de vendor |
+
+## Quick start
+
+1. Runtime de agentes (Hermes recomendado para la historia de profiles).
+2. Elegí un SOUL del núcleo — empezá por Shinon.
+3. Creá un profile; montá o pegá `SOUL.md` como personalidad / system prompt.
+4. Tools según el rol (cada SOUL sugiere un set).
+5. Smoke-test de voz. Iterá el SOUL — ese archivo *es* el producto.
+6. Opcional: sumá un especialista (Asuna o Eugeo) y practicá handoffs.
+
+Detalle: [`SETUP.md`](SETUP.md).
+
+### Experimento japonés
+
+```text
+profiles/<agente>/SOUL.ja.md   # solo núcleo por ahora
+```
+
+Cargá `SOUL.ja.md` cuando quieras que el agente opere principalmente en japonés. Esperá tunear keigo / casual vos.
+
+## Comunicación entre agentes (alto nivel)
+
+- El usuario habla con el **host** (Shinon) o abre un especialista directo.
+- El host rutea por dominio.
+- Cada especialista tiene sesión/memoria propia salvo que compartas storage.
+- Mensajes cross-agent con atribución (quién habla) para no colapsar identidad en "el usuario".
+
+No documentamos internals privados de ops a propósito.
+
+## Mapa de docs
+
+| Archivo | Qué |
+|---------|-----|
+| [`SETUP.md`](SETUP.md) | Paths A/B/C + seguridad |
+| [`AGENTS.md`](AGENTS.md) | Resúmenes del roster |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Evolución de diseño |
+| [`ROADMAP.md`](ROADMAP.md) | Roadmap vivo |
+| `profiles/*/SOUL.md` | Personalidades listadas para copiar |
+| `profiles/*/SOUL.ja.md` | Experimento JP (núcleo) |
+
+## Roadmap
+
+Ver [`ROADMAP.md`](ROADMAP.md). Corto: SOULs públicos más ricos, install claro, i18n cuidadoso — videos después de que el repo cuente bien la historia.
 
 ---
 
-## 📋 Agentes
-
-| # | Agente | Rol | Compute | Toolsets clave |
-|---|--------|-----|:-------:|----------------|
-| 🏹 | **Shinon** | Host y Orquestadora | Liviano | web, browser, terminal, file, code, vision, delegación, cron, memoria |
-| ⚔️ | **Kirito** | Ingeniería | Pesado — código y arquitectura | terminal, file, web, delegación |
-| 🌸 | **Asuna** | Organización y Vault | Liviano | file, web, browser, terminal |
-| 🎓 | **Eugeo** | Estudio e Investigación | Liviano + Visión | file, web, browser, vision, terminal |
-| 🌿 | **Leafa** | Contenido y Creatividad | Liviano | web, vision |
-| ⚖️ | **Alice** | Social y Comunidad | Liviano | web, file, vision |
-| 🔧 | **Lisbeth** | Tooling y DevOps | Liviano | terminal, file, web |
-| 🐉 | **Silica** | Finanzas y Datos | Liviano | file, web |
-| 🐀 | **Argo** | Viajes e Investigación | Liviano | web, file |
-| 💻 | **Yui** | Review y QA | Pesado — análisis | file(ro), web, vision |
-| 🎤 | **Yuna** | Música y Audio | Liviano | web, tts, spotify, vision |
-| 💪 | **Agil** | Fitness y Salud | Liviano | web, file |
-
-> Todos los agentes siguen el mismo patrón arquitectónico — un `SOUL.md` que define personalidad y dominio, junto con acceso a herramientas apropiadas. La columna "Compute" da una idea del tipo de modelo necesario, no un modelo específico.
-
-> ⚠️ **Nota de seguridad:** Este es un setup mono-usuario — los agentes corren directamente en mi estación de trabajo con acceso amplio a herramientas porque soy el único que interactúa con ellos. En un entorno multi-usuario o de producción, convendría usar aislamiento por contenedores, credenciales acotadas y filesystems de solo lectura. La arquitectura con contenedores discutida en [`ARCHITECTURE.md`](./ARCHITECTURE.md) representa ese ideal de producción.
-
----
-
-## 💡 Nota Personal
-
-En mi setup personal uso **deepseek-v4-flash** para la charla diaria y orquestación — encuentra el punto justo entre velocidad, contexto y costo. Modelos más pesados aparecen para código complejo o investigación profunda. Pero este repo es sobre la **capa de personalidad y arquitectura**, no sobre el modelo subyacente. Cambiá el modelo por el que mejor se ajuste a tus necesidades y presupuesto.
-
----
-
-## 🏗️ Stack
-
-| Componente | Tecnología |
-|------------|-----------|
-| **Runtime** | [Hermes Agent](https://hermes-agent.nousresearch.com) (profiles nativos) |
-| **Comunicación** | Terminal / Gateways (Telegram, etc.) |
-| **Arquitectura** | Profiles — cada agente es un perfil independiente con su propia identidad |
-| **Diseño** | `SOUL.md` — personalidad como configuración, inspirada en personajes de SAO |
-
-Cada agente es un profile de Hermes independiente. Su `SOUL.md` actúa como system prompt — define quién es el agente, cómo habla, qué maneja y qué está fuera de sus límites.
-
----
-
-## 🚀 Cómo empezar
-
-1. **Elegí un agente** — leé su `SOUL.md` en `profiles/<agente>/`
-2. **Cargalo en tu runtime** — la mayoría de los runtimes aceptan un system prompt o archivo de personalidad
-3. **Configurá sus herramientas** — dale acceso a lo que necesita según su rol (archivos, web, terminal, etc.)
-4. **Usalo** — iniciá una sesión y deja que la personalidad guíe la interacción
-
-Los `SOUL.md` de este repo son autónomos. Agarrá el que se ajuste a tu caso, configuralo en tu plataforma de agentes, y listo.
-
-Ver [`AGENTS.md`](./AGENTS.md) para los perfiles de personalidad completos.  
-Ver [`ARCHITECTURE.md`](./ARCHITECTURE.md) para el razonamiento detrás del diseño.
-
----
-
-## 🔄 Comunicación entre agentes
-
-Los agentes pueden coordinarse entre sí mediante los mecanismos de delegación o mensajería de su runtime. Cada sesión es independiente — los agentes no comparten memoria a menos que estén explícitamente conectados.
-
-Cuando un agente necesita a otro, se identifica y pasa contexto. El agente receptor actúa con su propia personalidad y herramientas.
-
----
-
-## 🗺️ Roadmap
-
-Ver [`ROADMAP.md`](./ROADMAP.md) — el proyecto evoluciona a medida que aprendo. La arquitectura ha cambiado múltiples veces y seguirá cambiando.
-
----
-
-> 🏹 _私が後ろにいる — 君は落ちない._
+> 私が後ろにいる — 君は落ちない.

@@ -30,10 +30,11 @@ The design evolves on three axes:
                    │
           ┌────────┼────────┐
           │        │        │
-    ┌─────▼──┐ ┌──▼───┐ ┌──▼────┐
-    │ Asuna  │ │Eugeo │ │Kirito │
-    │(Organ.)│ │(Study)│ │(Eng.) │
-    └────────┘ └──────┘ └───────┘
+    ┌─────▼──┐ ┌──▼───┐ ┌──▼────┐ ┌──▼────┐
+    │ Asuna  │ │Eugeo │ │Leafa  │ │Silica │
+    │(Organ.)│ │(Study)│ │(Content)│ │(Finance)│
+    └────────┘ └──────┘ └───────┘ └───────┘
+         design roster also includes Kirito, Alice, Lisbeth, Argo, Yui, Yuna, Agil…
 ```
 
 ### Profiles
@@ -114,3 +115,10 @@ The runtime reads `SOUL.md` at session start and uses it as the system prompt. T
 3. **Consistent voice** — all agents in this roster use Argentine voseo
 4. **SOUL.md as source of truth** — personality, instructions, relationships all live in one file
 5. **Evolution over rigidity** — the architecture has changed multiple times and will keep changing. That's by design.
+
+
+---
+
+## Japanese experiment
+
+Nucleus agents ship optional `SOUL.ja.md` files: same role boundaries, Japanese as primary working language. This is a **personality locale**, not a second architecture. EN/ES remain the documentation languages until a dedicated JP doc pass exists.
