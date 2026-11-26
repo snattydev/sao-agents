@@ -1,0 +1,416 @@
+# Sanitized Hermes Agent v0.23+ reference configuration (Shinon / default profile)
+#
+# Notes:
+# - API keys and bot tokens live exclusively in ~/.hermes/.env (never in config.yaml).
+# - Swap providers or models at any time with `hermes model`.
+# - Personality and system boundaries live separately in SOUL.md (see examples/SOUL.md).
+
+model:
+  default: deepseek/deepseek-v4.1-flash
+  provider: commandcode
+  base_url: https://api.commandcode.ai/provider/v1
+
+fallback_providers:
+  - provider: commandcode
+    model: deepseek/deepseek-v4.1-flash
+
+toolsets:
+  - hermes-cli
+
+max_live_sessions: 16
+
+agent:
+  max_turns: 120
+  gateway_timeout: 1800
+  restart_drain_timeout: 180
+  api_max_retries: 5
+  tool_use_enforcement: auto
+  task_completion_guidance: true
+  parallel_tool_call_guidance: true
+  environment_probe: true
+  coding_context: auto
+  verify_on_stop: false
+  reasoning_effort: medium
+  verbose: false
+
+terminal:
+  backend: local
+  modal_mode: auto
+  cwd: ~/agents/shinon
+  timeout: 180
+  persistent_shell: true
+
+web:
+  backend: brave-free
+  search_backend: ''
+  extract_backend: firecrawl
+  use_gateway: false
+
+browser:
+  inactivity_timeout: 120
+  command_timeout: 30
+  record_sessions: false
+  allow_private_urls: true
+  engine: auto
+  auto_local_for_private_urls: true
+  cloud_provider: local
+  use_gateway: false
+  use_real_profile: true
+
+checkpoints:
+  enabled: true
+  max_snapshots: 20
+  max_total_size_mb: 2048
+  max_file_size_mb: 10
+  auto_prune: true
+  retention_days: 7
+  min_interval_hours: 24
+  delete_orphans: true
+
+compression:
+  enabled: true
+  threshold: 0.5
+  target_ratio: 0.2
+  protect_first_n: 3
+  protect_last_n: 15
+  proactive_prune_tokens: 18000
+  hygiene_hard_message_limit: 200
+  abort_on_summary_failure: false
+  in_place: false
+  idle_compact_after_seconds: 1800
+
+auxiliary:
+  vision:
+    provider: commandcode
+    model: nvidia/nemotron-3.5-super-vl
+    timeout: 120
+    download_timeout: 30
+    fallback_chain: []
+  compression:
+    provider: commandcode
+    model: deepseek/deepseek-v4.1-flash
+    timeout: 120
+  skills_hub:
+    provider: auto
+    model: ''
+    timeout: 30
+  approval:
+    provider: commandcode
+    model: deepseek/deepseek-v4.1-flash
+    timeout: 30
+  review:
+    provider: commandcode
+    model: z-ai/glm-5.3-flash
+    timeout: 30
+  mcp:
+    provider: auto
+    model: ''
+    timeout: 30
+  title_generation:
+    enabled: true
+    provider: commandcode
+    model: deepseek/deepseek-v4.1-flash
+    timeout: 30
+  memory_query_rewrite:
+    provider: commandcode
+    model: stealth/glyph-cluster:free
+    timeout: 8
+  tts_audio_tags:
+    provider: commandcode
+    model: stealth/glyph-cluster:free
+    timeout: 30
+  triage_specifier:
+    provider: commandcode
+    model: z-ai/glm-5.3-flash
+    timeout: 120
+  kanban_decomposer:
+    provider: commandcode
+    model: z-ai/glm-5.3-flash
+    timeout: 180
+  profile_describer:
+    provider: commandcode
+    model: stealth/glyph-cluster:free
+    timeout: 60
+  goal_judge:
+    provider: commandcode
+    model: z-ai/glm-5.3-flash
+    timeout: 60
+  curator:
+    provider: commandcode
+    model: deepseek/deepseek-v4.1-flash
+    timeout: 600
+  monitor:
+    provider: commandcode
+    model: stealth/glyph-cluster:free
+    timeout: 60
+  background_review:
+    enabled: true
+    provider: commandcode
+    model: z-ai/glm-5.3-flash
+    timeout: 120
+  moa_reference:
+    provider: commandcode
+    model: ''
+    timeout: 600
+  moa_aggregator:
+    provider: commandcode
+    model: ''
+    timeout: 600
+  web_extract:
+    provider: commandcode
+    model: ''
+    timeout: 360
+  group_router:
+    provider: commandcode
+    model: stealth/glyph-cluster:free
+  voice_chat:
+    provider: commandcode
+    model: deepseek/deepseek-v4.1-flash
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+  memory_char_limit: 1500
+  user_char_limit: 1500
+  provider: ''
+
+delegation:
+  model: z-ai/glm-5.3-flash
+  provider: commandcode
+  fallback_providers:
+    - provider: commandcode
+      model: deepseek/deepseek-v4.1-flash
+  inherit_mcp_toolsets: true
+  max_iterations: 250
+  child_timeout_seconds: 600
+  reasoning_effort: high
+  max_concurrent_children: 16
+  max_spawn_depth: 1
+  orchestrator_enabled: true
+  subagent_auto_approve: false
+  backend: model_map
+  backends:
+    profile_routes:
+      profiles: []
+    model_map:
+      default: worker
+      options:
+        - name: scout
+          description: 'Read-only recon at volume: map files, symbols, call flow, where things live. Use for a wide fan-out of angles. Edits nothing, returns a path:line map.'
+          provider: commandcode
+          model: deepseek/deepseek-v4.1-flash
+          reasoning_effort: low
+          fallback_providers: []
+        - name: worker
+          description: 'Default. One coherent change in a repo: edit inside its SCOPE, run the check, report the real diff. One exclusive file scope per child.'
+          provider: commandcode
+          model: deepseek/deepseek-v4.1-flash
+          reasoning_effort: medium
+          fallback_providers: []
+        - name: bug-researcher
+          description: 'Reproduce first, then root-cause a defect. Returns the failing path and evidence, never a fix. Max 1 per batch.'
+          provider: commandcode
+          model: z-ai/glm-5.3-flash
+          reasoning_effort: high
+          fallback_providers:
+            - provider: commandcode
+              model: deepseek/deepseek-v4-pro
+        - name: security-audit
+          description: 'Adversarial read-only audit: trust boundaries, secrets, injection, authz. Findings with severity, confidence and repro; coverage stated. Never changes state. Max 1 per batch.'
+          provider: commandcode
+          model: zai-org/GLM-5.3
+          reasoning_effort: high
+          fallback_providers: []
+        - name: reviewer
+          description: 'Independent review of a finished critical diff, on a lineage different from the writer. Findings and open questions only, no code. Max 1 per batch.'
+          provider: commandcode
+          model: Qwen/Qwen3.8-Max-0902
+          reasoning_effort: high
+          fallback_providers:
+            - provider: commandcode
+              model: Qwen/Qwen3.8-27B
+        - name: review-lite
+          description: 'Routine diff review, cheap: naming, dead code, missing tests, obvious bugs. Escalate to reviewer when the change is critical.'
+          provider: commandcode
+          model: Qwen/Qwen3.8-27B
+          reasoning_effort: medium
+          fallback_providers:
+            - provider: commandcode
+              model: Qwen/Qwen3.8-Flash
+        - name: verifier
+          description: 'Runs the exact commands it is given and reports exit codes plus raw output. No analysis, no fixes, no extra commands.'
+          provider: commandcode
+          model: deepseek/deepseek-v4.1-flash
+          reasoning_effort: low
+          fallback_providers: []
+
+approvals:
+  mode: smart
+  timeout: 90
+  cron_mode: deny
+  mcp_reload_confirm: true
+  destructive_slash_confirm: false
+  deny:
+    - '*curl*|*sh*'
+    - '*wget*|*sh*'
+  single_query_mode: deny
+  unattended_mode: deny
+
+plugins:
+  enabled:
+    - advanced-delegation
+    - agent-importers
+    - herdr-agent-state
+    - rtk-rewrite
+  disabled: []
+
+mcp_servers:
+  codegraph:
+    command: codegraph
+    args:
+      - serve
+      - --mcp
+    timeout: 120
+    connect_timeout: 60
+    enabled: true
+
+network:
+  force_ipv4: false
+  gateway:
+    multiplex_profiles: true
+    scale_to_zero:
+      idle_timeout_minutes: 5
+    message_timestamps:
+      enabled: false
+    max_inbound_media_bytes: 134217728
+    strict: false
+    media_delivery_allow_dirs: []
+    trust_recent_files: true
+    trust_recent_files_seconds: 600
+    api_server:
+      max_concurrent_runs: 10
+
+gateway:
+  multiplex_profiles: true
+  scale_to_zero:
+    idle_timeout_minutes: 5
+
+kanban:
+  dispatch_in_gateway: true
+  dispatch_interval_seconds: 60
+  failure_limit: 2
+  worker_log_rotate_bytes: 2097152
+  worker_log_backup_count: 1
+  orchestrator_profile: ''
+  default_assignee: ''
+  auto_decompose: true
+  auto_decompose_per_tick: 3
+  dispatch_stale_timeout_seconds: 14400
+
+lsp:
+  enabled: true
+  wait_mode: document
+  wait_timeout: 5
+  install_strategy: auto
+
+curator:
+  enabled: true
+  interval_hours: 168
+  min_idle_hours: 2
+  stale_after_days: 14
+  archive_after_days: 3650
+  consolidate: false
+  prune_builtins: true
+  backup:
+    enabled: true
+    keep: 5
+
+sessions:
+  auto_prune: false
+  retention_days: 90
+  auto_archive: true
+  vacuum_after_prune: true
+  min_interval_hours: 24
+  write_json_snapshots: false
+  auto_archive_days: 5
+
+tts:
+  provider: edge
+  edge:
+    voice: es-AR-ElenaNeural
+  use_gateway: false
+
+stt:
+  enabled: true
+  language: es
+  provider: xai
+  xai:
+    model: grok-voice-transcribe-2.0
+  local:
+    model: medium
+    language: es
+    initial_prompt: >-
+      Hermes, Shinon, che, voz, hablar, quiero, puedo, vamos, dale,
+      conversación, charla, argentino, voseo, escuchás, funcionar, wake word
+
+image_gen:
+  provider: xai
+  use_gateway: false
+  model: grok-imagine-image
+
+x_search:
+  model: grok-4.20-reasoning
+  timeout_seconds: 180
+  retries: 2
+
+computer_use:
+  cua_telemetry: false
+  backend: cua
+  native_wayland: true
+
+telegram:
+  reactions: false
+  allowed_chats: [] # Configure private chat IDs locally or in ~/.hermes/.env
+  extra:
+    rich_messages: false
+    rich_drafts: false
+  gateway_restart_notification: false
+
+platform_toolsets:
+  cli:
+    - a2a
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - file
+    - image_gen
+    - mcp-codegraph
+    - memory
+    - session_search
+    - skills
+    - terminal
+    - todo
+    - tts
+    - video
+    - video_gen
+    - vision
+    - web
+    - x_search
+  telegram:
+    - clarify
+    - connections
+    - file
+    - image_gen
+    - memory
+    - session_search
+    - skills
+    - todo
+    - tts
+    - vision
+    - web

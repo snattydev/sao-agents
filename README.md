@@ -2,8 +2,8 @@
 
 [English](README.md) / [Español](README_ES.md)
 
-> **Personal learning project** — exploration of AI agent personality + multi-agent orchestration.
-> An integrated project may go public later; this repo is the personality pack + architecture notes.
+> **Personal learning project** — AI agent personality + multi-agent orchestration.
+> Two things live here: **portable personality packs** (`profiles/`) and the **architecture notes** for the fleet they came from (`docs/`).
 >
 > **Copyright** — *Sword Art Online* is property of Reki Kawahara, A-1 Pictures, and Aniplex.
 > Fan-made, non-commercial learning exercise. Not affiliated with or endorsed by the copyright holders.
@@ -24,6 +24,17 @@
 | EN docs + ES docs + **experimental JP souls** for the core five | Verified production JP ops |
 | Teaching material for *personality > model pin* | Vendor lock-in to one LLM brand |
 
+## Two layers
+
+The repo separates the **portable** from the **operational**:
+
+| Layer | Path | What it answers |
+|-------|------|-----------------|
+| **Packs** | [`profiles/<agent>/SOUL.md`](profiles/) | "Give me this personality." Copy-paste, runtime-agnostic. |
+| **Architecture** | [`docs/`](docs/) | "How did this actually run?" Config shapes, delegation, crons, the live host's own SOUL. |
+
+If you only want agents to talk in character, stay in `profiles/`. If you want to know how the fleet was wired, read `docs/`.
+
 ## Start here (run-first nucleus)
 
 If you only install a few agents, start with these five — the **identity nucleus** used daily in the author's setup:
@@ -42,22 +53,24 @@ Japanese files are **experimental personality translations** (so the agent *spea
 
 The wider table is the **conceptual party** — useful SOULs even if you never run every profile:
 
-| | Agent | Role | Compute hint |
-|--|-------|------|--------------|
-| | Shinon | Host & orchestrator | Lightweight |
-| | Kirito | Engineering | Heavy |
-| | Asuna | Organization | Lightweight |
-| | Eugeo | Study | Lightweight + vision |
-| | Leafa | Content | Lightweight |
-| | Alice | Social / community | Lightweight |
-| | Lisbeth | Tooling | Lightweight–medium |
-| | Silica | Finance data | Lightweight |
-| | Argo | Travel & research | Lightweight |
-| | Yui | Review & QA | Heavy analysis |
-| | Yuna | Music | Lightweight |
-| | Agil | Fitness habits | Lightweight |
+| | Agent | Role | Compute hint | Runtime status |
+|--|-------|------|--------------|----------------|
+| | Shinon | Host & orchestrator | Lightweight | Live (`default`) |
+| | Asuna | Organization | Lightweight | On demand |
+| | Eugeo | Study | Lightweight + vision | On demand |
+| | Leafa | Content | Lightweight | On demand |
+| | Silica | Finance data | Lightweight | On demand |
+| | Kirito | Engineering | Heavy | Inline + `model_map` routes |
+| | Yui | Review & QA | Heavy analysis | `model_map` routes |
+| | Alice | Social / community | Lightweight | Blueprint |
+| | Lisbeth | Tooling | Lightweight–medium | Blueprint |
+| | Argo | Travel & research | Lightweight | Blueprint |
+| | Yuna | Music | Lightweight | Blueprint |
+| | Agil | Fitness habits | Lightweight | Blueprint |
 
-See [`AGENTS.md`](AGENTS.md) for personality summaries and [`profiles/*/SOUL.md`](profiles/) for the full packs.
+"Runtime status" describes the author's own setup, not a requirement. In your fork every row is simply a SOUL you can load.
+
+See [`AGENTS.md`](AGENTS.md) for personality summaries and [`profiles/*/SOUL.md`](profiles/) for the full packs. Deeper per-agent notes (config excerpts, chat examples, evolution) live in [`docs/agents/`](docs/agents/).
 
 > **Security note:** The author's setup is **single-user** — agents run on a personal workstation with broad tools. For multi-user or production, prefer container isolation, scoped credentials, and least-privilege filesystems. See [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
@@ -69,6 +82,7 @@ See [`AGENTS.md`](AGENTS.md) for personality summaries and [`profiles/*/SOUL.md`
 | Design unit | One profile per agent + `SOUL.md` |
 | Messaging | Optional gateways (Telegram, etc.) |
 | Models | **Swap freely** — this repo is about personality/architecture, not a pinned provider |
+| Delegation | `advanced-delegation` `model_map`, 7 routes across 3 model lineages |
 
 ## Quick start
 
@@ -96,6 +110,8 @@ Load `SOUL.ja.md` instead of `SOUL.md` when you want the agent to operate primar
 - Specialists keep their own memory/session unless you wire shared storage.
 - Keep cross-agent messages attributed (who is speaking) so identity does not collapse into "the user".
 
+When the host delegates to a subagent, the route decides which model answers — writer, auditor, and reviewer deliberately sit on different lineages so a single model's blind spots don't review its own work. See [`ARCHITECTURE.md`](ARCHITECTURE.md).
+
 No private ops internals are documented here on purpose.
 
 ## Docs map
@@ -104,8 +120,10 @@ No private ops internals are documented here on purpose.
 |------|------|
 | [`SETUP.md`](SETUP.md) | Install paths A/B/C + security |
 | [`AGENTS.md`](AGENTS.md) | Roster summaries |
-| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Design evolution |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Design evolution + delegation model |
 | [`ROADMAP.md`](ROADMAP.md) | Living roadmap |
+| [`docs/agents/`](docs/agents/) | Per-agent deep dives + config excerpts |
+| [`examples/`](examples/) | Sanitized reference `config.yaml` and the live host SOUL |
 | `profiles/*/SOUL.md` | Copy-ready personalities |
 | `profiles/*/SOUL.ja.md` | JP experiment (nucleus) |
 
