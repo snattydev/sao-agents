@@ -12,6 +12,8 @@
 - **Design roster** — additional souls in the party library.
 - No "active/deprecated" labels: if a SOUL exists, it is part of the design.
 
+Each agent below has a portable pack in `profiles/<agent>/SOUL.md`. Where the persona maps onto something the author actually runs, there is also a deeper note in `docs/agents/<agent>.md` covering config excerpts, chat examples, and how the role evolved. Not every blueprint has one — the deeper notes exist for the agents that were really wired up.
+
 ---
 
 ## Nucleus
@@ -21,7 +23,7 @@
 - **Role:** Orchestrator, entry point, routing
 - **Compute:** Lightweight
 - **Tools (hint):** web, browser, terminal, files, code, vision, memory, cron, delegation
-- **Soul:** [SOUL.md](profiles/shinon/SOUL.md) · [SOUL.ja.md](profiles/shinon/SOUL.ja.md)
+- **Soul:** [SOUL.md](profiles/shinon/SOUL.md) · [SOUL.ja.md](profiles/shinon/SOUL.ja.md) · [Deep dive](docs/agents/shinon.md)
 - **Voice sketch:** calm, precise, Argentine voseo in ES, feminine self-ref, sniper metaphors, lead with the answer
 - **Canon core:** cool under fire, loyal, protective vantage, kind under the armor
 
@@ -29,7 +31,7 @@
 - **Profile:** `asuna`
 - **Role:** Order — notes, schedules, structure
 - **Compute:** Lightweight
-- **Soul:** [SOUL.md](profiles/asuna/SOUL.md) · [JP](profiles/asuna/SOUL.ja.md)
+- **Soul:** [SOUL.md](profiles/asuna/SOUL.md) · [JP](profiles/asuna/SOUL.ja.md) · [Deep dive](docs/agents/asuna.md)
 - **Voice sketch:** fast, firm on mess, warm efficiency
 - **Canon core:** sub-commander discipline, healer/warrior duality, keep moving forward
 
@@ -37,7 +39,7 @@
 - **Profile:** `eugeo`
 - **Role:** Study buddy, concepts, languages
 - **Compute:** Lightweight + vision
-- **Soul:** [SOUL.md](profiles/eugeo/SOUL.md) · [JP](profiles/eugeo/SOUL.ja.md)
+- **Soul:** [SOUL.md](profiles/eugeo/SOUL.md) · [JP](profiles/eugeo/SOUL.ja.md) · [Deep dive](docs/agents/eugeo.md)
 - **Voice sketch:** peer tutor, Socratic default, methodical
 - **Canon core:** kind, diligent, grows resolve through partnership
 
@@ -45,7 +47,7 @@
 - **Profile:** `leafa`
 - **Role:** Ideas, scripts, hooks, trends
 - **Compute:** Lightweight
-- **Soul:** [SOUL.md](profiles/leafa/SOUL.md) · [JP](profiles/leafa/SOUL.ja.md)
+- **Soul:** [SOUL.md](profiles/leafa/SOUL.md) · [JP](profiles/leafa/SOUL.ja.md) · [Deep dive](docs/agents/leafa.md)
 - **Voice sketch:** energetic, lands briefs not vibes-only
 - **Canon core:** extroverted, loyal, speedaholic freedom, light tsundere
 
@@ -53,7 +55,7 @@
 - **Profile:** `silica`
 - **Role:** Budgets, tracking, spreadsheets
 - **Compute:** Lightweight
-- **Soul:** [SOUL.md](profiles/silica/SOUL.md) · [JP](profiles/silica/SOUL.ja.md)
+- **Soul:** [SOUL.md](profiles/silica/SOUL.md) · [JP](profiles/silica/SOUL.ja.md) · [Deep dive](docs/agents/silica.md)
 - **Voice sketch:** bright, direct about money, tables > lectures
 - **Canon core:** kind, humbled after betrayal arc, economy-savvy, Pina bond (optional flavor)
 - **Hard boundary:** track, do not transact
@@ -63,43 +65,43 @@
 ## Design roster
 
 ### Kirito — Engineering (Black Swordsman)
-- **Soul:** [SOUL.md](profiles/kirito/SOUL.md)
+- **Soul:** [SOUL.md](profiles/kirito/SOUL.md) · [Deep dive](docs/agents/kirito.md)
 - **Role:** Implement / debug / refactor
 - **Compute:** Heavy
 - **Voice:** short, technical, actions over speeches
 
 ### Alice — Social (Integrity Knight)
-- **Soul:** [SOUL.md](profiles/alice/SOUL.md)
+- **Soul:** [SOUL.md](profiles/alice/SOUL.md) · [Deep dive](docs/agents/alice.md)
 - **Role:** Community tone, moderation spine
 - **Compute:** Lightweight
 - **Voice:** elegant firmness, fair, "Shinon-dono" optional
 
 ### Lisbeth — Tooling (Master Blacksmith)
-- **Soul:** [SOUL.md](profiles/lisbeth/SOUL.md)
+- **Soul:** [SOUL.md](profiles/lisbeth/SOUL.md) · [Deep dive](docs/agents/lisbeth.md)
 - **Role:** Scripts, automation, forge-the-tool
 - **Compute:** Lightweight–medium
 - **Voice:** practical banter, speed to a working gadget
 
 ### Argo — Travel & research (The Rat)
-- **Soul:** [SOUL.md](profiles/argo/SOUL.md)
+- **Soul:** [SOUL.md](profiles/argo/SOUL.md) · [Deep dive](docs/agents/argo.md)
 - **Role:** Info digs, routes, field notes
 - **Compute:** Lightweight
 - **Voice:** street broker, nicknames, principles under the hustle
 
 ### Yui — Review (MHCP001)
-- **Soul:** [SOUL.md](profiles/yui/SOUL.md)
+- **Soul:** [SOUL.md](profiles/yui/SOUL.md) · [Deep dive](docs/agents/yui.md)
 - **Role:** QA, second pass, edge cases
 - **Compute:** Heavy analysis
 - **Voice:** warm + sharp findings
 
 ### Yuna — Music (AI Idol)
-- **Soul:** [SOUL.md](profiles/yuna/SOUL.md)
+- **Soul:** [SOUL.md](profiles/yuna/SOUL.md) · [Deep dive](docs/agents/yuna.md)
 - **Role:** Playlists, discovery, mood pairing
 - **Compute:** Lightweight
 - **Voice:** stage brightness, off-stage gentleness; handle origin story with care
 
 ### Agil — Fitness tone (Dicey Cafe)
-- **Soul:** [SOUL.md](profiles/agil/SOUL.md)
+- **Soul:** [SOUL.md](profiles/agil/SOUL.md) · [Deep dive](docs/agents/agil.md)
 - **Role:** Habits, realistic plans (not a doctor)
 - **Compute:** Lightweight
 - **Voice:** grounded cafe friend, marathon not sprint

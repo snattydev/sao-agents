@@ -52,6 +52,56 @@ Suggestions:
 - Match tools to fiction (finance agent should not get reckless production deploy keys).
 - Prefer containers / separate OS users when trust levels differ.
 
+## Path D — reference Hermes core (author's setup)
+
+Paths A/B/C are runtime-agnostic. This path recreates the author's actual core on Hermes Agent.
+
+```bash
+# 1. Inspect the sanitized reference config and the live host SOUL
+cat examples/config.yaml
+cat examples/SOUL.shinon-live.md
+
+# 2. Install the host personality
+cp examples/SOUL.shinon-live.md ~/.hermes/SOUL.md
+
+# 3. Merge examples/config.yaml into ~/.hermes/config.yaml
+#    (or cherry-pick the sections you want: model, delegation, approvals, plugins, mcp_servers)
+$EDITOR ~/.hermes/config.yaml
+
+# 4. Multi-lineage delegation is configured under delegation.backends.model_map
+hermes delegation config --show
+
+# 5. Scheduled work: most jobs run in no-agent mode (script + stdout, no LLM turn)
+hermes cron list
+```
+
+What the reference config sets up:
+
+| Section | Why it is there |
+|---------|-----------------|
+| `model` | One provider/model baseline instead of per-agent pinning |
+| `delegation.backends.model_map` | The 7 subagent routes across three model lineages |
+| `approvals` | Smart mode; destructive commands denied by default |
+| `checkpoints` + `compression` | Automatic snapshots and context hygiene |
+| `plugins` | `advanced-delegation`, `agent-importers`, `codegraph` MCP |
+| `auxiliary` | Dedicated lightweight models for vision, triage, titles, review |
+
+Nothing in that file contains keys, tokens, chat IDs, or local paths — secrets stay in `~/.hermes/.env` and are never committed.
+
+### Adding a specialist on demand
+
+Four specialist profiles ship as `SOUL.md` + `config.yaml` pairs (see [`docs/agents/`](docs/agents/)). Create one only when you want that dedicated lane:
+
+```bash
+hermes profile create asuna
+# paste the SOUL.md from docs/agents/asuna.md into ~/.hermes/profiles/asuna/SOUL.md
+hermes gateway restart
+```
+
+Profiles under `~/.hermes/profiles/` are served by the multiplexed gateway. Leave a profile out of that directory and it will not listen in the background.
+
+---
+
 ## Runtime-agnostic mapping
 
 | This repo | Typical runtime concept |
