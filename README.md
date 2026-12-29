@@ -119,6 +119,7 @@ No private ops internals are documented here on purpose.
 | File | What |
 |------|------|
 | [`SETUP.md`](SETUP.md) | Install paths A/B/C + security |
+| [Hermes command cheatsheet](docs/hermes-cheatsheet.md) | Optional profile, delegation and gateway commands |
 | [`AGENTS.md`](AGENTS.md) | Roster summaries |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Design evolution + delegation model |
 | [`ROADMAP.md`](ROADMAP.md) | Living roadmap |

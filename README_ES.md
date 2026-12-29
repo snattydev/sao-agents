@@ -119,6 +119,7 @@ Acá no se documentan interioridades privadas de operación, a propósito.
 | Archivo | Qué |
 |---------|-----|
 | [`SETUP.md`](SETUP.md) | Paths de instalación A/B/C + seguridad |
+| [Comandos de Hermes (EN)](docs/hermes-cheatsheet.md) | Guía opcional de perfiles, delegación y mensajería |
 | [`AGENTS.md`](AGENTS.md) | Resúmenes del roster |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Evolución del diseño + modelo de delegación |
 | [`ROADMAP.md`](ROADMAP.md) | Roadmap vivo |

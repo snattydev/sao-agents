@@ -16,7 +16,7 @@
 - [x] Sanitized reference `config.yaml` and the live host SOUL in `examples/`
 - [x] Per-agent deep dives in `docs/agents/`
 - [x] Bilingual root docs with parity (EN/ES)
-- [ ] Hermes-specific command cheatsheet (optional, still keep runtime-agnostic core)
+- [x] [Hermes-specific command cheatsheet](docs/hermes-cheatsheet.md) (optional, runtime-agnostic core preserved)
 - [ ] Short sanitized demo GIF / screenshots
 
 ## Phase 3: Consolidation (what actually runs)
