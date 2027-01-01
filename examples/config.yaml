@@ -2,8 +2,8 @@
 #
 # Notes:
 # - API keys and bot tokens live exclusively in ~/.hermes/.env (never in config.yaml).
-# - Swap providers or models at any time with `hermes model`.
-# - Personality and system boundaries live separately in SOUL.md (see examples/SOUL.md).
+# - Providers and models reflect the author's setup. Choose your own with `hermes model`.
+# - Personality and system boundaries live separately in SOUL.md (see examples/SOUL.shinon-live.md).
 
 model:
   default: deepseek/deepseek-v4.1-flash

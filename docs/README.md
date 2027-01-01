@@ -2,6 +2,8 @@
 
 Deeper notes for the personas the author actually wired up. Each file covers identity, model/resource settings where relevant, a sanitized `SOUL.md`, config excerpts, chat examples, and how the role evolved.
 
+The model and provider names in these notes and the [example config](../examples/config.yaml) reflect a snapshot of the author's runtime. The adapters are provider-agnostic, so you can use models your runtime supports.
+
 These are **notes**, not installers. For copy-ready personalities use [`profiles/`](../profiles/). For the install paths use [`SETUP.md`](../SETUP.md).
 
 | Agent | Note | Role |
