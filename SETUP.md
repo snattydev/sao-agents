@@ -66,7 +66,7 @@ cp examples/SOUL.shinon-live.md ~/.hermes/SOUL.md
 
 # 3. Merge examples/config.yaml into ~/.hermes/config.yaml
 #    (or cherry-pick the sections you want: model, delegation, approvals, plugins, mcp_servers)
-#    Review and adapt `approvals` before running Hermes on your host.
+#    Review and adapt `approvals` and `browser` before running Hermes on your host.
 $EDITOR ~/.hermes/config.yaml
 
 # 4. Multi-lineage delegation is configured under delegation.backends.model_map
@@ -81,11 +81,15 @@ What the reference config sets up:
 | Section | Why it is there |
 |---------|-----------------|
 | `model` | One provider/model baseline instead of per-agent pinning |
+| `browser` | `allow_private_urls`, `auto_local_for_private_urls`, and `use_real_profile` all default to `false` in the example. |
 | `delegation.backends.model_map` | The 7 subagent routes across three model lineages |
 | `approvals` | Smart mode with explicit deny patterns for piping `curl` or `wget` to a shell. Separate `cron_mode`, `single_query_mode`, and `unattended_mode` settings are all set to `deny`. |
 | `checkpoints` + `compression` | Automatic snapshots and context hygiene |
-| `plugins` | `advanced-delegation`, `agent-importers`, `codegraph` MCP |
+| `plugins` | `advanced-delegation`, `agent-importers`, `herdr-agent-state`, `rtk-rewrite` |
+| `mcp_servers` | Enables the `codegraph` MCP server with `codegraph serve --mcp`. |
 | `auxiliary` | Dedicated lightweight models for vision, triage, titles, review |
+
+When merging, keep all three browser settings off unless you explicitly opt in for trusted local use. Private URLs can give the browser access to your internal network. Using your real profile can expose logged-in sessions.
 
 Nothing in that file contains keys, tokens, chat IDs, or personal absolute paths — secrets live exclusively in `~/.hermes/.env`, and directory paths are generic `~`-relative examples.
 

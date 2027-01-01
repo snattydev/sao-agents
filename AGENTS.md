@@ -12,7 +12,7 @@
 - **Design roster** — additional souls in the party library.
 - No "active/deprecated" labels: if a SOUL exists, it is part of the design.
 
-Each agent below has a portable pack in `profiles/<agent>/SOUL.md`. Where the persona maps onto something the author actually runs, there is also a deeper note in `docs/agents/<agent>.md` covering config excerpts, chat examples, and how the role evolved. Not every blueprint has one — the deeper notes exist for the agents that were really wired up.
+Each agent below has a portable pack in `profiles/<agent>/SOUL.md` and a deep dive in `docs/agents/<agent>.md`. The notes cover the live host, on-demand specialists, and design blueprints. Check each note's status to see how the author uses that profile.
 
 ---
 

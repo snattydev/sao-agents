@@ -104,12 +104,14 @@ agent:
     - browser
 
 toolsets:
-  enabled: [file, search, web, browser, tts, terminal, delegation]
-  disabled: [vision, image_gen, code_execution, spotify, homeassistant, messaging]
+  enabled: [file, search, web, tts, terminal, delegation]
+  disabled: [browser, vision, image_gen, code_execution, spotify, homeassistant, messaging]
 
 plugins:
   enabled: [camofox]
 ```
+
+> This excerpt enables the `camofox` plugin but disables the `browser` toolset by default. To opt in, remove `browser` from both disabled lists, add it to `toolsets.enabled`, and keep the isolated browser settings in [the reference config](../../examples/config.yaml).
 
 > Note: In the live environment, Asuna's `skills/` directory symlinks to the shared portal skills tree rather than duplicating separate skill copies.
 

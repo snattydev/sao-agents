@@ -50,12 +50,14 @@ browser:
   inactivity_timeout: 120
   command_timeout: 30
   record_sessions: false
-  allow_private_urls: true
   engine: auto
-  auto_local_for_private_urls: true
   cloud_provider: local
   use_gateway: false
-  use_real_profile: true
+  # Opt in only for trusted local use. Private URLs can expose your internal
+  # network, and your real browser profile can expose logged-in sessions.
+  allow_private_urls: false
+  auto_local_for_private_urls: false
+  use_real_profile: false
 
 checkpoints:
   enabled: true
