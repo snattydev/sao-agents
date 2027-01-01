@@ -66,6 +66,7 @@ cp examples/SOUL.shinon-live.md ~/.hermes/SOUL.md
 
 # 3. Merge examples/config.yaml into ~/.hermes/config.yaml
 #    (or cherry-pick the sections you want: model, delegation, approvals, plugins, mcp_servers)
+#    Review and adapt `approvals` before running Hermes on your host.
 $EDITOR ~/.hermes/config.yaml
 
 # 4. Multi-lineage delegation is configured under delegation.backends.model_map
@@ -81,20 +82,22 @@ What the reference config sets up:
 |---------|-----------------|
 | `model` | One provider/model baseline instead of per-agent pinning |
 | `delegation.backends.model_map` | The 7 subagent routes across three model lineages |
-| `approvals` | Smart mode; destructive commands denied by default |
+| `approvals` | Smart mode with explicit deny patterns for piping `curl` or `wget` to a shell. Separate `cron_mode`, `single_query_mode`, and `unattended_mode` settings are all set to `deny`. |
 | `checkpoints` + `compression` | Automatic snapshots and context hygiene |
 | `plugins` | `advanced-delegation`, `agent-importers`, `codegraph` MCP |
 | `auxiliary` | Dedicated lightweight models for vision, triage, titles, review |
 
-Nothing in that file contains keys, tokens, chat IDs, or local paths — secrets stay in `~/.hermes/.env` and are never committed.
+Nothing in that file contains keys, tokens, chat IDs, or personal absolute paths — secrets live exclusively in `~/.hermes/.env`, and directory paths are generic `~`-relative examples.
 
 ### Adding a specialist on demand
 
-Four specialist profiles ship as `SOUL.md` + `config.yaml` pairs (see [`docs/agents/`](docs/agents/)). Create one only when you want that dedicated lane:
+[`examples/config.yaml`](examples/config.yaml) is the only full reference config. The specialist notes in [`docs/agents/`](docs/agents/) contain excerpts. Adapt and merge the relevant excerpt, including its tool restrictions, into each specialist's `config.yaml` before restarting the gateway.
 
 ```bash
 hermes profile create asuna
 # paste the SOUL.md from docs/agents/asuna.md into ~/.hermes/profiles/asuna/SOUL.md
+# Merge the config excerpt from the same note into the profile
+$EDITOR ~/.hermes/profiles/asuna/config.yaml
 hermes gateway restart
 ```
 

@@ -13,8 +13,12 @@ node_modules/
 .env
 *.env
 .env.*
+!.env.example
+credentials.json
+secrets.json
 auth.json
 auth.lock
+**/.hermes/cron/jobs.json
 gateway_state.json
 gateway-connections.json
 __pycache__/

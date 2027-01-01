@@ -41,7 +41,7 @@ Si solo vas a instalar unos pocos agentes, arrancá por estos cinco — el **nú
 
 | | Agente | Rol | SOUL |
 |--|--------|-----|------|
-| 1 | **Shinon** | Host y orquestador | [`profiles/shinon/SOUL.md`](profiles/shinon/SOUL.md) · [JP](profiles/shinon/SOUL.ja.md) |
+| 1 | **Shinon** | Host y orquestadora | [`profiles/shinon/SOUL.md`](profiles/shinon/SOUL.md) · [JP](profiles/shinon/SOUL.ja.md) |
 | 2 | **Asuna** | Organización / orden del conocimiento | [`profiles/asuna/SOUL.md`](profiles/asuna/SOUL.md) · [JP](profiles/asuna/SOUL.ja.md) |
 | 3 | **Eugeo** | Compañero de estudio e investigación | [`profiles/eugeo/SOUL.md`](profiles/eugeo/SOUL.md) · [JP](profiles/eugeo/SOUL.ja.md) |
 | 4 | **Leafa** | Contenido y creatividad | [`profiles/leafa/SOUL.md`](profiles/leafa/SOUL.md) · [JP](profiles/leafa/SOUL.ja.md) |
@@ -55,7 +55,7 @@ La tabla más amplia es la **party conceptual** — SOULs útiles incluso si nun
 
 | | Agente | Rol | Pista de cómputo | Estado en el runtime |
 |--|--------|-----|------------------|----------------------|
-| | Shinon | Host y orquestador | Liviano | Activo (`default`) |
+| | Shinon | Host y orquestadora | Liviano | Activa (`default`) |
 | | Asuna | Organización | Liviano | A demanda |
 | | Eugeo | Estudio | Liviano + visión | A demanda |
 | | Leafa | Contenido | Liviano | A demanda |

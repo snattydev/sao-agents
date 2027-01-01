@@ -1,6 +1,6 @@
 # Per-agent deep dives
 
-Deeper notes for the personas the author actually wired up. Each file covers identity, model/resource settings where relevant, a sanitized `SOUL.md`, config excerpts, chat examples, and how the role evolved.
+Deeper notes for current profiles, retired profiles, and design blueprints. Each file covers identity, model/resource settings where relevant, a `SOUL.md` block, config excerpts, chat examples, and how the role evolved.
 
 The model and provider names in these notes and the [example config](../examples/config.yaml) reflect a snapshot of the author's runtime. The adapters are provider-agnostic, so you can use models your runtime supports.
 
@@ -24,6 +24,6 @@ These are **notes**, not installers. For copy-ready personalities use [`profiles
 
 ## A note on provenance
 
-The `SOUL.md` blocks in these files are **sanitized copies**, not byte-identical dumps of a live configuration: personal names, local paths, and academic-document references are generalized. Five personas derive from profiles that actually exist on the author's machine (`shinon`, `asuna`, `eugeo`, `leafa`, `silica`); the rest are hand-written blueprints that were never deployed as standalone profiles.
+Five `SOUL.md` blocks are **sanitized copies** of the author's current profiles (`shinon`, `asuna`, `eugeo`, `leafa`, `silica`). Personal names, local paths, and academic-document references are generalized. The remaining blocks are hand-written blueprints.
 
-Where a persona was retired into a delegation route (Kirito → `worker`/`scout`, Yui → `reviewer`/`security-audit`), the note explains that mapping instead of pretending the profile still runs.
+Kirito and Yui both ran as standalone profiles before retirement. Shinon now handles engineering inline with routes such as `worker` and `scout`. Yui's review work moved to routes such as `reviewer` and `security-audit`.

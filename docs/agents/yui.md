@@ -22,7 +22,7 @@ Yui's quality-assurance mission is now enforced structurally through **lineage s
 
 - **Writer lineage (DeepSeek):** `worker` edits code.
 - **Auditor lineage (GLM):** `security-audit` (`zai-org/GLM-5.3`, `reasoning_effort: high`, fail-closed `[]` fallback) performs adversarial read-only audits for trust boundaries, secrets, injection, and authz.
-- **Reviewer lineage (Qwen):** `reviewer` (`Qwen/Qwen3.8-Max-0902`, `high`) and `review-lite` (`Qwen/Qwen3.8-27B`, `medium`) inspect finished diffs from an independent model family with zero shared blind spots.
+- **Reviewer lineage (Qwen):** `reviewer` (`Qwen/Qwen3.8-Max-0902`, `high`) and `review-lite` (`Qwen/Qwen3.8-27B`, `medium`) use an independent model family to review finished diffs and reduce shared blind spots.
 - **Verification:** `verifier` runs exact test commands and reports exit codes and raw output.
 
 If you want a dedicated QA persona profile instead of `model_map` routes, drop the blueprint below into `hermes profile create yui`.
