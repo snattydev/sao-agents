@@ -1,12 +1,27 @@
 # Heavy / generated
 *.tar.gz
+*.zip
 *.db
 *.db-shm
 *.db-wal
 *.json
+*.log
+*.bak
+*.bak-*
 profiles/liberated/
 profiles/*.sh
 node_modules/
 .env
+*.env
+.env.*
+!.env.example
+credentials.json
+secrets.json
+auth.json
+auth.lock
+**/.hermes/cron/jobs.json
+gateway_state.json
+gateway-connections.json
 __pycache__/
 *.pyc
+.DS_Store

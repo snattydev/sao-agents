@@ -59,12 +59,60 @@ The architecture has gone through several phases as I've learned what works:
 |:------|:--------------|:-------|:----------|
 | **Initial** | ~~Multi-model routing per agent (GO + ZEN + FreeLLMAPI)~~ | Full 12-agent roster | ~~Containerized~~ |
 | **Consolidation** | ~~Unified ZEN-only provider~~ | Reduced to 3-4 active | Native profiles |
-| **Current** | Unified provider, lightweight primary model with heavier fallbacks for complex tasks | Flexible — core + conceptual | Native (single-user), container architecture documented as ideal |
+| **Delegation** | ~~Full agent per role~~ → one core that dispatches scoped subagents | 1 live core + specialists on demand | Native profiles |
+| **Current** | One host + `model_map` routes across three lineages, deterministic work moved to `no-agent` crons | 1 core, 4 specialists on demand, 7 blueprints | Native (single-user); containers documented as the production ideal |
 
 Key shifts:
 - ~~Complex per-agent model routing was replaced by a simpler unified provider strategy~~ — reduced cognitive overhead and maintenance
 - ~~The roster was slimmed down as I learned which agents actually added value vs. which were overkill~~
+- ~~Every domain role needs its own always-on agent~~ — most of that work is a scoped task for a subagent, not a second personality
 - Containerization remains the aspirational deployment model for production use, but native profiles work well for a single-user setup
+
+---
+
+## Multi-lineage delegation (`model_map`)
+
+The current host does not spawn a second full agent for every task. It runs **one live core** and delegates scoped work to subagents whose model is chosen by route. The `advanced-delegation` plugin provides a `model_map` backend with seven routes across three model lineages:
+
+| Route | Reasoning | What it is for |
+|-------|-----------|----------------|
+| `scout` | low | Read-only recon at volume: map files, symbols, call flow. Edits nothing. |
+| `worker` | medium | One coherent change inside an explicit file scope. Default route. |
+| `verifier` | low | Runs the exact commands it is given; reports exit codes and raw output. |
+| `bug-researcher` | high | Reproduces first, then root-causes a defect. Returns evidence, never a fix. |
+| `security-audit` | high | Adversarial read-only audit: trust boundaries, secrets, injection, authz. |
+| `review-lite` | medium | Cheap routine diff review: naming, dead code, missing tests. |
+| `reviewer` | high | Independent review of a critical diff, on a lineage different from the writer. |
+
+The point of separate lineages is **lineage separation, not model worship**. If the writer is DeepSeek, the auditor is GLM and the reviewer is Qwen. A single model reviewing its own output has blind spots that a second model may not share.
+
+```
+host (default)
+   |
+   +-- model_map --> scout / worker / verifier      (fast tier)
+   +-- model_map --> bug-researcher / security-audit (audit tier)
+   +-- model_map --> review-lite / reviewer          (independent tier)
+```
+
+Each subagent receives a structured brief (`ROLE`, `GOAL`, `DONE WHEN`, `SCOPE`, `INPUTS`, `CONSTRAINTS`, `REPORT`, `STOP IF`) and returns a structured report (`STATUS`, `DID`, `RESULT`, `CHANGED`, `EVIDENCE`, `COVERAGE`, `NOT DONE`, `NEEDS`). The brief/report contract is what keeps delegation from becoming a vague chat between agents.
+
+A sanitized reference `config.yaml` with the full route table lives in [`examples/config.yaml`](examples/config.yaml).
+
+---
+
+## Deterministic crons (`no-agent` mode)
+
+Not every scheduled task deserves an LLM turn. Hermes can run a cron job in `no-agent` mode: it executes a script and delivers stdout, with no model in the loop. In the author's setup that covers session summaries, vault reindexing, and periodic health checks — work that is deterministic and would only burn tokens if an agent narrated it.
+
+The scheduler state lives in `~/.hermes/cron/jobs.json`. A job can be toggled between `no-agent` and agent mode, and `hermes cron doctor` reports broken jobs.
+
+---
+
+## What the host actually is
+
+`default` is not a privileged "boss agent" — it is the profile the gateway serves. It handles ordinary work inline and escalates only when a task benefits from a fresh context, a narrower scope, or a different model lineage. The host's own personality lives in [`examples/SOUL.shinon-live.md`](examples/SOUL.shinon-live.md).
+
+Four specialist profiles (**Asuna**, **Eugeo**, **Leafa**, **Silica**) exist as complete `SOUL.md` + `config.yaml` pairs but are not part of the always-on core. They are created with `hermes profile create <name>` when a dedicated lane is wanted, which keeps the gateway lean. The remaining personas in this repo are drop-in blueprints only.
 
 ---
 
